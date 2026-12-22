@@ -1,4 +1,4 @@
-cask "mdless" do
+cask "mdless-rs" do
   arch arm: "aarch64", intel: "x86_64"
 
   version "0.2.7"
