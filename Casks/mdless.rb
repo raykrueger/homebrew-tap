@@ -13,5 +13,11 @@ cask "mdless" do
 
   depends_on :macos
 
-  binary "mdless"
+  binary "mdless-macos-#{arch}", target: "mdless"
+
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args:         ["-d", "com.apple.quarantine", "#{staged_path}/mdless-macos-#{arch}"],
+                   must_succeed: false
+  end
 end
