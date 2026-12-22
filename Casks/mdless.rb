@@ -1,9 +1,9 @@
 cask "mdless" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.2.6"
-  sha256 arm:   "cdaec749cc15198e626671c3e2f579e7bed24f13322fc56f4b5f97ea622d18c4",
-         intel: "36fdfb05eef86c7fe5c37ce494b51a39287842a5603b89560cb6e19a1527a970"
+  version "0.2.7"
+  sha256 arm:   "0f498def7ebe1010ee1401bd9d28b5974dd874188eac35685a7a28d6ed74d05f",
+         intel: "f48bd60f5fd49d765e476ffaf614373c5af4c4e8970e0d43d4af8134d82c65fa"
 
   url "https://github.com/raykrueger/mdless/releases/download/v#{version}/mdless-macos-#{arch}",
       using: :curl
@@ -11,9 +11,7 @@ cask "mdless" do
   desc "Terminal-based markdown file viewer"
   homepage "https://github.com/raykrueger/mdless"
 
-  binary "mdless"
+  depends_on :macos
 
-  test do
-    system "mdless", "--version"
-  end
+  binary "mdless"
 end
